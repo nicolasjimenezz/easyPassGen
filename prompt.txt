@@ -1,0 +1,96 @@
+AI used: Claude - Sonnet 4.5
+Original prompt:
+
+Build a client-side JavaScript password generator for a webpage with the following requirements:
+
+GOAL:
+Generate strong but easy-to-remember, family-friendly passphrases using random words, numbers, and symbols.
+
+SECURITY REQUIREMENTS:
+- Use crypto.getRandomValues() for all randomness
+- DO NOT use Math.random()
+- Code must run fully in the browser (no backend)
+- Avoid predictable patterns where possible
+- Avoid leetspeak substitutions (a->@, o->0, etc.)
+
+PASSWORD STRUCTURE (default mode):
+[number][Adjective][Noun][symbol][number]
+
+OPTIONAL HIGH-SECURITY MODE:
+[Adjective][Adjective][Noun][symbol][number]
+
+WORD LIST REQUIREMENTS:
+- Use separate arrays for:
+  - adjectives
+  - nouns
+- Each list should be easy to extend
+- Words must be:
+  - family-friendly
+  - 3–10 characters
+  - easy to pronounce
+  - common English words
+- No profanity, sexual, drug, political, religious, or sensitive terms
+
+CAPITALIZATION:
+Randomly choose one of:
+- all lowercase
+- First letter uppercase
+- ALL CAPS (low probability)
+
+SYMBOL SET (as separators only):
+! @ # $ % & * + - _ =
+
+NUMBER RULES:
+- Use 2-digit numbers (10–99)
+- Numbers may appear at the beginning and/or end
+
+UI REQUIREMENTS:
+- Simple HTML page with:
+  - "Generate Password" button
+  - Output field (readonly)
+  - Copy-to-clipboard button
+  - Optional toggle for High-Security Mode
+
+CODE QUALITY:
+- Modular functions
+- Clear variable names
+- Easy to extend word lists
+- Comments explaining security decisions
+
+EXTRA:
+- Add a function to estimate and display approximate entropy in bits
+- Handle edge cases safely
+Deliverables:
+- Single HTML file with embedded JS OR separate HTML + JS files
+- Ready to run in a browser
+
+
+
+
+
+
+
+
+
+
+
+
+
+From here on, I have applied manual changes to fix the bugs and complete with the requirements that were not fulfilled:
+
+bugs
+-Toggle size: Should be smaller
+-High Security Mode Toggle: The white ball doesn't go all way to the right then checking 
+-Password strenght is always the same
+-The password's security assessment always states the same "fair - Adequate for most personal accounts"
+-Not all the passwords have upper cases
+
+Soon to de added features:
+-Increase the pool size of adjectives and nouns to improve entropy
+
+
+
+
+
+
+I HAVE generated more in ChatGPT, but want more for better entropy.

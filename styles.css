@@ -1,0 +1,333 @@
+/* ============================================================================
+   RESET AND BASE STYLES
+   ============================================================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* ============================================================================
+   CONTAINER
+   ============================================================================ */
+
+.container {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    padding: 40px;
+    max-width: 600px;
+    width: 100%;
+}
+
+/* ============================================================================
+   HEADER
+   ============================================================================ */
+
+h1 {
+    color: #333;
+    margin-bottom: 10px;
+    font-size: 28px;
+    text-align: center;
+}
+
+.subtitle {
+    color: #666;
+    text-align: center;
+    margin-bottom: 30px;
+    font-size: 14px;
+}
+
+/* ============================================================================
+   OUTPUT SECTION
+   ============================================================================ */
+
+.output-section {
+    background: #f7f9fc;
+    border: 2px solid #e1e8ed;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+#passwordOutput {
+    width: 100%;
+    font-family: 'Courier New', monospace;
+    font-size: 20px;
+    font-weight: bold;
+    color: #667eea;
+    background: white;
+    border: none;
+    padding: 15px;
+    border-radius: 6px;
+    text-align: center;
+    margin-bottom: 15px;
+    cursor: text;
+}
+
+#passwordOutput:focus {
+    outline: 2px solid #667eea;
+}
+
+/* ============================================================================
+   ENTROPY DISPLAY
+   ============================================================================ */
+
+.entropy-display {
+    text-align: center;
+    color: #555;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.entropy-bar {
+    height: 8px;
+    background: #e1e8ed;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 5px;
+}
+
+.entropy-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #f39c12, #27ae60, #2ecc71);
+    transition: width 0.3s ease;
+    border-radius: 4px;
+}
+
+.strength-label {
+    font-size: 12px;
+    color: #666;
+    text-align: center;
+}
+
+/* ============================================================================
+   CONTROLS (BUTTONS)
+   ============================================================================ */
+
+.controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+button {
+    flex: 1;
+    padding: 15px;
+    font-size: 16px;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+#generateBtn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+#generateBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+#generateBtn:active {
+    transform: translateY(0);
+}
+
+#copyBtn {
+    background: #2ecc71;
+    color: white;
+    flex: 0.5;
+}
+
+#copyBtn:hover {
+    background: #27ae60;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(46, 204, 113, 0.4);
+}
+
+#copyBtn:active {
+    transform: translateY(0);
+}
+
+#copyBtn.copied {
+    background: #3498db;
+}
+
+/* ============================================================================
+   OPTIONS SECTION
+   ============================================================================ */
+
+.options {
+    background: #f7f9fc;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.option-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.option-item:last-child {
+    margin-bottom: 0;
+}
+
+/* ============================================================================
+   TOGGLE SWITCH - FIXED VERSION
+   ============================================================================ */
+
+.toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 52px;
+    height: 28px;
+    flex-shrink: 0;
+}
+
+.toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    margin: 0 32% 0 32%;
+    background-color: #ccc;
+    transition: 0.3s;
+    border-radius: 28px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 20px;
+    width: 20px;
+    left: 4px;
+    bottom: 4px;
+    background-color: white;
+    transition: 0.3s;
+    border-radius: 50%;
+}
+
+input:checked+.slider {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+input:checked+.slider:before {
+    transform: translateX(100%);
+}
+
+.slider:hover {
+    opacity: 0.9;
+}
+
+/* ============================================================================
+   LABELS
+   ============================================================================ */
+
+label {
+    flex: 1;
+    color: #333;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+/* ============================================================================
+   INFO SECTION
+   ============================================================================ */
+
+.info-section {
+    background: #fff3cd;
+    border-left: 4px solid #ffc107;
+    padding: 15px;
+    border-radius: 4px;
+    margin-bottom: 20px;
+}
+
+.info-section h3 {
+    color: #856404;
+    font-size: 14px;
+    margin-bottom: 8px;
+}
+
+.info-section p {
+    color: #856404;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* ============================================================================
+   FOOTER
+   ============================================================================ */
+
+.footer {
+    text-align: center;
+    color: #999;
+    font-size: 12px;
+    margin-top: 20px;
+}
+
+/* ============================================================================
+   ANIMATIONS
+   ============================================================================ */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* ============================================================================
+   RESPONSIVE DESIGN
+   ============================================================================ */
+
+@media (max-width: 480px) {
+    .container {
+        padding: 25px;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    #passwordOutput {
+        font-size: 16px;
+    }
+
+    .controls {
+        flex-direction: column;
+    }
+
+    button {
+        width: 100%;
+    }
+}
