@@ -1,9 +1,3 @@
-/**
- * Easy Password Generator
- * Uses crypto.getRandomValues() for cryptographically secure randomness
- * All operations happen client-side in the browser
- */
-
 // ============================================================================
 // WORD LISTS - Ordered alphabetically
 // ============================================================================
