@@ -79,14 +79,14 @@ Deliverables:
 From here on, I have applied manual changes to fix the bugs and complete with the requirements that were not fulfilled:
 
 bugs
--Toggle size: Should be smaller
--High Security Mode Toggle: The white ball doesn't go all way to the right then checking 
+-Toggle size: Should be smaller. Fixed!
+-High Security Mode Toggle: The white ball doesn't go all way to the right then checking. Fixed!
 -Password strenght is always the same
 -The password's security assessment always states the same "fair - Adequate for most personal accounts"
 -Not all the passwords have upper cases
 
-Soon to de added features:
--Increase the pool size of adjectives and nouns to improve entropy
+Soon to be added features:
+-Increase the pool size of adjectives and nouns to improve entropy. Implemented!
 
 
 
