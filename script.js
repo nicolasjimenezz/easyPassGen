@@ -192,14 +192,14 @@ function applyRandomCapitalization(word) {
     // Generate random number 0-99 for probability distribution
     const rand = secureRandomInt(0, 99);
 
-    if (rand < 60) {
-        // 60% chance: all lowercase
+    if (rand < 15) {
+        // 15% chance: all lowercase
         return word.toLowerCase();
-    } else if (rand < 95) {
-        // 35% chance: First letter uppercase
+    } else if (rand < 85) {
+        // 70% chance: First letter uppercase
         return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
     } else {
-        // 5% chance: ALL CAPS
+        // 15% chance: ALL CAPS
         return word.toUpperCase();
     }
 }
@@ -223,7 +223,7 @@ function generatePassword(highSecurityMode = false) {
         // Calculate entropy more accurately
         // Capitalization has 3 options but they're weighted (60/35/5)
         // For simplicity, we'll use the average effective entropy: ~1.58 bits per word
-        const capsEntropy = 1.58; // Calculated from weighted probabilities
+        const capsEntropy = 1.29; // Calculated from weighted probabilities
 
         if (highSecurityMode) {
             // High-Security Mode: [Adjective][Adjective][Noun][symbol][number]

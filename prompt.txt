@@ -81,16 +81,7 @@ From here on, I have applied manual changes to fix the bugs and complete with th
 bugs
 -Toggle size: Should be smaller. Fixed!
 -High Security Mode Toggle: The white ball doesn't go all way to the right then checking. Fixed!
--Password strenght is always the same
--The password's security assessment always states the same "fair - Adequate for most personal accounts"
--Not all the passwords have upper cases
+-Not all passwords include uppercase letters. Fixed: I adjusted the probabilities so that some passwords are fully uppercase or fully lowercase, as these cases should be considered. I avoided using uppercase letters in the middle of words to keep passwords easy to remember. This tool is intended to assist with password creation, not to replace a fully customized, permanent password.
 
 Soon to be added features:
 -Increase the pool size of adjectives and nouns to improve entropy. Implemented!
-
-
-
-
-
-
-I HAVE generated more in ChatGPT, but want more for better entropy.
