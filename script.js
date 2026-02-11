@@ -209,98 +209,59 @@ function applyRandomCapitalization(word) {
 // ============================================================================
 
 /**
- * Generate an easy Password
+ * Generate a secure passphrase
  * Default: [number][Adjective][Noun][symbol][number]
  * High-security: [Adjective][Adjective][Noun][symbol][number]
  * 
  * @param {boolean} highSecurityMode - Use extra adjective for more entropy
- * @returns {Object} Object containing password and entropy information
+ * @returns {Object} Object containing password
  */
 function generatePassword(highSecurityMode = false) {
     try {
         const parts = [];
 
-        // Calculate entropy more accurately
-        // Capitalization has 3 options but they're weighted (15/70/15)
-        const capsEntropy = 1.29; // Calculated from weighted probabilities
-
         if (highSecurityMode) {
             // High-Security Mode: [Adjective][Adjective][Noun][symbol][number]
-
-            // First adjective
+            
             const adj1 = secureRandomChoice(ADJECTIVES);
-            const capitalizedAdj1 = applyRandomCapitalization(adj1);
-            parts.push(capitalizedAdj1);
-
-            // Second adjective
+            parts.push(applyRandomCapitalization(adj1));
+            
             const adj2 = secureRandomChoice(ADJECTIVES);
-            const capitalizedAdj2 = applyRandomCapitalization(adj2);
-            parts.push(capitalizedAdj2);
-
-            // Noun
+            parts.push(applyRandomCapitalization(adj2));
+            
             const noun = secureRandomChoice(NOUNS);
-            const capitalizedNoun = applyRandomCapitalization(noun);
-            parts.push(capitalizedNoun);
-
-            // Symbol
+            parts.push(applyRandomCapitalization(noun));
+            
             const symbol = secureRandomChoice(SYMBOLS);
             parts.push(symbol);
-
-            // Final number (10-99)
+            
             const finalNumber = secureRandomInt(10, 99);
             parts.push(finalNumber.toString());
 
-            // Calculate entropy in bits
-            const entropyBits =
-                Math.log2(ADJECTIVES.length) + capsEntropy +  // adj1
-                Math.log2(ADJECTIVES.length) + capsEntropy +  // adj2
-                Math.log2(NOUNS.length) + capsEntropy +       // noun
-                Math.log2(SYMBOLS.length) +                    // symbol
-                Math.log2(90);                                 // number (10-99)
-
             return {
-                password: parts.join(''),
-                entropy: entropyBits,
-                combinations: Math.pow(2, entropyBits)
+                password: parts.join('')
             };
 
         } else {
             // Default Mode: [number][Adjective][Noun][symbol][number]
-
-            // Leading number (10-99)
+            
             const leadingNumber = secureRandomInt(10, 99);
             parts.push(leadingNumber.toString());
-
-            // Adjective
+            
             const adjective = secureRandomChoice(ADJECTIVES);
-            const capitalizedAdj = applyRandomCapitalization(adjective);
-            parts.push(capitalizedAdj);
-
-            // Noun
+            parts.push(applyRandomCapitalization(adjective));
+            
             const noun = secureRandomChoice(NOUNS);
-            const capitalizedNoun = applyRandomCapitalization(noun);
-            parts.push(capitalizedNoun);
-
-            // Symbol
+            parts.push(applyRandomCapitalization(noun));
+            
             const symbol = secureRandomChoice(SYMBOLS);
             parts.push(symbol);
-
-            // Trailing number (10-99)
+            
             const trailingNumber = secureRandomInt(10, 99);
             parts.push(trailingNumber.toString());
 
-            // Calculate entropy in bits
-            const entropyBits =
-                Math.log2(90) +                                // leading number
-                Math.log2(ADJECTIVES.length) + capsEntropy +   // adjective
-                Math.log2(NOUNS.length) + capsEntropy +        // noun
-                Math.log2(SYMBOLS.length) +                    // symbol
-                Math.log2(90);                                 // trailing number
-
             return {
-                password: parts.join(''),
-                entropy: entropyBits,
-                combinations: Math.pow(2, entropyBits)
+                password: parts.join('')
             };
         }
 
@@ -315,7 +276,7 @@ function generatePassword(highSecurityMode = false) {
 // ============================================================================
 
 /**
- * Update the UI with generated password and entropy information
+ * Update the UI with generated password
  * 
  * @param {Object} result - Result from generatePassword()
  */
