@@ -404,13 +404,6 @@ document.addEventListener('DOMContentLoaded', function () {
     document.getElementById('generateBtn').addEventListener('click', handleGenerate);
     document.getElementById('copyBtn').addEventListener('click', copyToClipboard);
 
-    // Allow Enter key to generate password
-    document.addEventListener('keypress', function (e) {
-        if (e.key === 'Enter') {
-            handleGenerate();
-        }
-    });
-
     // Generate initial password on load
     handleGenerate();
 });
