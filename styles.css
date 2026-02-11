@@ -81,38 +81,6 @@ h1 {
 }
 
 /* ============================================================================
-   ENTROPY DISPLAY
-   ============================================================================ */
-
-.entropy-display {
-    text-align: center;
-    color: #555;
-    font-size: 14px;
-    margin-bottom: 10px;
-}
-
-.entropy-bar {
-    height: 8px;
-    background: #e1e8ed;
-    border-radius: 4px;
-    overflow: hidden;
-    margin-bottom: 5px;
-}
-
-.entropy-fill {
-    height: 100%;
-    background: linear-gradient(90deg, #f39c12, #27ae60, #2ecc71);
-    transition: width 0.3s ease;
-    border-radius: 4px;
-}
-
-.strength-label {
-    font-size: 12px;
-    color: #666;
-    text-align: center;
-}
-
-/* ============================================================================
    CONTROLS (BUTTONS)
    ============================================================================ */
 

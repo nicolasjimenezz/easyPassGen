@@ -58,30 +58,20 @@ CODE QUALITY:
 - Comments explaining security decisions
 
 EXTRA:
-- Add a function to estimate and display approximate entropy in bits
 - Handle edge cases safely
 Deliverables:
 - Single HTML file with embedded JS OR separate HTML + JS files
 - Ready to run in a browser
 
 
-
-
-
-
-
-
-
-
-
-
-
-From here on, I have applied manual changes to fix the bugs and complete with the requirements that were not fulfilled:
+===========================================================================================================================
+  From here on, I have applied manual changes to fix the bugs and complete with the requirements that were not fulfilled:
+===========================================================================================================================
 
 bugs
 -Toggle size: Should be smaller. Fixed!
 -High Security Mode Toggle: The white ball doesn't go all way to the right then checking. Fixed!
--Not all passwords include uppercase letters. Fixed: I adjusted the probabilities so that some passwords are fully uppercase or fully lowercase, as these cases should be considered. I avoided using uppercase letters in the middle of words to keep passwords easy to remember. This tool is intended to assist with password creation, not to replace a fully customized, permanent password.
+-Not all passwords include uppercase letters. Fixed! I adjusted the probabilities so that some passwords are fully uppercase or fully lowercase, as these cases should be considered. I avoided using uppercase letters in the middle of words to keep passwords easy to remember. This tool is intended to assist with password creation, not to replace a fully customized, permanent password.
 
 Soon to be added features:
 -Increase the pool size of adjectives and nouns to improve entropy. Implemented!

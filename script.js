@@ -182,7 +182,7 @@ function secureRandomChoice(array) {
 
 /**
  * Apply random capitalization to a word
- * Options: lowercase (60%), Title Case (35%), UPPERCASE (5%)
+ * Options: lowercase (15%), Title Case (70%), UPPERCASE (15%)
  * Probabilities chosen to favor readability while adding entropy
  * 
  * @param {string} word - Word to capitalize
@@ -221,8 +221,7 @@ function generatePassword(highSecurityMode = false) {
         const parts = [];
 
         // Calculate entropy more accurately
-        // Capitalization has 3 options but they're weighted (60/35/5)
-        // For simplicity, we'll use the average effective entropy: ~1.58 bits per word
+        // Capitalization has 3 options but they're weighted (15/70/15)
         const capsEntropy = 1.29; // Calculated from weighted probabilities
 
         if (highSecurityMode) {
@@ -312,42 +311,6 @@ function generatePassword(highSecurityMode = false) {
 }
 
 // ============================================================================
-// ENTROPY CALCULATION AND DISPLAY
-// ============================================================================
-
-/**
- * Get strength label based on entropy bits
- * 
- * @param {number} bits - Entropy in bits
- * @returns {string} Strength description
- */
-function getStrengthLabel(bits) {
-    if (bits < 28) {
-        return 'Very Weak - Not secure';
-    } else if (bits < 35) {
-        return 'Weak - Only for non-sensitive accounts';
-    } else if (bits < 42) {
-        return 'Fair - Adequate for most personal accounts';
-    } else if (bits < 50) {
-        return 'Good - Suitable for sensitive accounts';
-    } else if (bits < 60) {
-        return 'Strong - Excellent for important accounts';
-    } else {
-        return 'Very Strong - Maximum security';
-    }
-}
-
-/**
- * Calculate percentage for visual entropy bar (capped at 120 bits = 100%)
- * 
- * @param {number} bits - Entropy in bits
- * @returns {number} Percentage (0-100)
- */
-function getEntropyPercentage(bits) {
-    return Math.min(100, (bits / 120) * 100);
-}
-
-// ============================================================================
 // UI FUNCTIONS
 // ============================================================================
 
@@ -358,23 +321,10 @@ function getEntropyPercentage(bits) {
  */
 function updateUI(result) {
     const passwordOutput = document.getElementById('passwordOutput');
-    const entropyBits = document.getElementById('entropyBits');
-    const entropyFill = document.getElementById('entropyFill');
-    const strengthLabel = document.getElementById('strengthLabel');
-
+    
     // Update password display
     passwordOutput.value = result.password;
-
-    // Update entropy display
-    entropyBits.textContent = Math.round(result.entropy);
-
-    // Update entropy bar
-    const percentage = getEntropyPercentage(result.entropy);
-    entropyFill.style.width = percentage + '%';
-
-    // Update strength label
-    strengthLabel.textContent = getStrengthLabel(result.entropy);
-
+    
     // Add visual feedback
     passwordOutput.style.animation = 'none';
     setTimeout(() => {
@@ -463,26 +413,4 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Generate initial password on load
     handleGenerate();
-
-    console.log('Secure Passphrase Generator loaded successfully');
-    console.log('Word list stats:');
-    console.log('   - Adjectives:', ADJECTIVES.length);
-    console.log('   - Nouns:', NOUNS.length);
-    console.log('   - Symbols:', SYMBOLS.length);
 });
-
-// Add CSS animation for password update
-const style = document.createElement('style');
-style.textContent = `
-    @keyframes fadeIn {
-        from {
-            opacity: 0;
-            transform: scale(0.95);
-        }
-        to {
-            opacity: 1;
-            transform: scale(1);
-        }
-    }
-`;
-document.head.appendChild(style);
